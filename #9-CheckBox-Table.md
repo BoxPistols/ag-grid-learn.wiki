@@ -1,4 +1,4 @@
-# ChackBOx
+# CheckBOx
 
 ```tsx
 import React, {
