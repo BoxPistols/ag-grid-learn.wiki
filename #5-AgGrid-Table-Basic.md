@@ -83,7 +83,21 @@ export default AgTableBasic;
 ```
 
 
-Re: 0 to 1
+## 再 Basic Table
+リファクタリング
+
+改善要点：
+- useMemo の使用に関する警告については、defaultColDef が依存関係を持たないために発生しています。defaultColDef は固定値であり、useMemo によるメモ化の恩恵を受ける必要がありません -> Memo化しない
+- gridRef.current の初期値が undefined であり、AgGridReact コンポーネントの ref に割り当てることができない -> gridRef の初期値を null に設定し、AgGridReact コンポーネントの ref に割り当てることができるようにする必要があります。
+
+概要：
+- rowData や columnDefs などのステートを使用し、API リクエストやイベントハンドリングを行っています。また、useRef フックを使用して AgGridReact コンポントの参照を確立し、gridRef.current を使用して AgGridReact コンポーネントのメソッドを呼び出すことができます。
+- useCallback フックを使用してイベントハンドラーを定義することで、性能の最適化を行っています
+- <button> 要素を使ってボタンをクリックすると buttonListener 関数が呼ばれるようになっています。
+  - buttonListener 関数は、gridRef.current が存在する場合に、gridRef.current.api.deselectAll() を呼び出して、AgGridReact コンポーネントの api プロパティを使用して全ての選択を解除する処理を行います。
+- <div> 要素の中に className 属性を使って "ag-theme-alpine" という CSS クラスを適用し、スタイルを設定して AgGridReact コンポーネントを表示しています。
+- AgGridReact コンポーネントには rowData、columnDefs、defaultColDef、animateRows、rowSelection、onCellClicked といったプロパティを渡して初期設定を行っています。
+
 ```tsx
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import { AgGridReact } from "ag-grid-react";
